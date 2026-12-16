@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LSF AI — Reconnaissance</title>
+  <meta name="description" content="Reconnaissance réelle de l'alphabet LSF (26 lettres) et de mots courants avec la caméra — MediaPipe Hands dans le navigateur, rien n'est envoyé. Mode démo simulé également disponible.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/main.js" defer></script>
+  <script src="js/lexique-data.js" defer></script>
+  <script src="js/alphabet-model.js" defer></script>
+  <script src="js/mots-reference.js" defer></script>
+  <script src="js/lsf-service.js" defer></script>
+  <script src="js/ecc-secure.js" defer></script>
+  <script src="js/lsf-hands.js" defer></script>
+  <script src="js/perso.js" defer></script>
+  <script src="js/nn.js" defer></script>
+  <script src="js/config.js" defer></script>
+  <script src="js/reformulation.js" defer></script>
+  <script src="js/reconnaissance.js" defer></script>
+</head>
+<body>
+
+  <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-hand" viewBox="0 0 24 24"><path d="M7.5 11.5V5.8a1.5 1.5 0 0 1 3 0V11"/><path d="M10.5 11V4.6a1.5 1.5 0 0 1 3 0V11"/><path d="M13.5 11V6a1.5 1.5 0 0 1 3 0v6.2"/><path d="M16.5 12.2c1.6.7 2.2 1.7 1.6 3.1-.7 1.9-1.5 3.3-2.8 4.4-1.2 1-2.5 1.5-4.2 1.5-2.3 0-3.6-.8-4.9-2.8l-2.3-3.5c-.7-1.1.6-2.4 1.7-1.6l1.9 1.4"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.5l6.5 2.6v4.9c0 4.2-2.7 7.3-6.5 8.5-3.8-1.2-6.5-4.3-6.5-8.5V6.1L12 3.5z"/><path d="M9.3 11.7l2 2 3.4-3.6"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4.5 19.5h15"/><path d="M7 19.5V13"/><path d="M11.5 19.5V7.5"/><path d="M16 19.5V10.5"/></symbol>
+    <symbol id="i-access" viewBox="0 0 24 24"><circle cx="12" cy="5.6" r="1.9"/><path d="M5.5 10.2c2.1.7 4.3 1 6.5 1s4.4-.3 6.5-1"/><path d="M12 11.2v4.6"/><path d="M12 15.8l-2.8 4.4"/><path d="M12 15.8l2.8 4.4"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4.5 9A2.5 2.5 0 0 1 7 6.5h1.4l1.4-1.8h4.4l1.4 1.8H17A2.5 2.5 0 0 1 19.5 9v7a2.5 2.5 0 0 1-2.5 2.5H7A2.5 2.5 0 0 1 4.5 16V9z"/><circle cx="12" cy="12.3" r="2.9"/></symbol>
+    <symbol id="i-speaker" viewBox="0 0 24 24"><path d="M4.5 9.7v4.6h3.1l4.4 3.4V6.3L7.6 9.7H4.5z"/><path d="M15 9.6a3.8 3.8 0 0 1 0 4.8"/><path d="M17.6 7.3a7.2 7.2 0 0 1 0 9.4"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="10.5" height="10.5" rx="2"/><path d="M6.5 14.5h-.3a1.7 1.7 0 0 1-1.7-1.7V6.2a1.7 1.7 0 0 1 1.7-1.7h6.6a1.7 1.7 0 0 1 1.7 1.7v.3"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="5.5"/><path d="M15.2 15.2l4.3 4.3"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M5 7.2h14"/><path d="M9.4 7.2V5.4h5.2v1.8"/><path d="M6.8 7.2l.9 11.4A1.6 1.6 0 0 0 9.3 20h5.4a1.6 1.6 0 0 0 1.6-1.4l.9-11.4"/><path d="M10.2 10.6v6"/><path d="M13.8 10.6v6"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4.5 12h14"/><path d="M13 6.5l5.5 5.5-5.5 5.5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.6l4.4 4.4L19 7.4"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4.2L21 19.8H3L12 4.2z"/><path d="M12 10v4"/><path d="M12 16.6h.01"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8.5 6.2l9.5 5.8-9.5 5.8V6.2z"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1.5"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9.2 6.5v11"/><path d="M14.8 6.5v11"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.1-5.2"/><path d="M19.6 4v3.3h-3.3"/></symbol>
+    <symbol id="i-eraser" viewBox="0 0 24 24"><path d="M8.5 18.5l-4-4a1.8 1.8 0 0 1 0-2.5l7-7a1.8 1.8 0 0 1 2.5 0l4.5 4.5a1.8 1.8 0 0 1 0 2.5l-6.5 6.5H8.5z"/><path d="M12.5 7l4.5 4.5"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M20 4.5L4.8 11.2l5.4 1.9 1.8 5.8L20 4.5z"/><path d="M10.2 13.1l9.8-8.6"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 11v5"/><path d="M12 8.2h.01"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5.5" y="10.5" width="13" height="9" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/><path d="M12 14v2.5"/></symbol>
+    <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="2.6"/><path d="M5 6v12c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6V6"/><path d="M5 12c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6"/></symbol>
+    <symbol id="i-mesh" viewBox="0 0 24 24"><circle cx="6.5" cy="7" r="1.4"/><circle cx="12" cy="5.5" r="1.4"/><circle cx="17.5" cy="8.5" r="1.4"/><circle cx="12" cy="17" r="1.4"/><path d="M7.7 7.4l3-1.3M13.3 6.2l3 .9M8 8.1l3 7.6M16.4 9.7l-3 6.2M12 7v8.6"/></symbol>
+    <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/><rect x="10.2" y="10.2" width="3.6" height="3.6"/><path d="M9 2.8v3M15 2.8v3M9 18.2v3M15 18.2v3M2.8 9h3M2.8 15h3M18.2 9h3M18.2 15h3"/></symbol>
+    <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4.5 15.5a7.5 7.5 0 1 1 15 0"/><path d="M12 15.5l3.6-4.6"/><circle cx="12" cy="15.5" r="1.2"/></symbol>
+    <symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 3.5V8"/><path d="M15 3.5V8"/><path d="M6.5 8h11v3a5.5 5.5 0 0 1-11 0V8z"/><path d="M12 16.5V20.5"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 5.5h4.5V10"/><path d="M18.5 5.5L11 13"/><path d="M18.5 13.5v4a1.5 1.5 0 0 1-1.5 1.5H6.5A1.5 1.5 0 0 1 5 17.5V7a1.5 1.5 0 0 1 1.5-1.5h4"/></symbol>
+    <symbol id="i-film" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="13" rx="2"/><path d="M8.5 5.5v13"/><path d="M15.5 5.5v13"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#contenu">Aller au contenu principal</a>
+
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="index.html">
+        <span class="brand__mark" aria-hidden="true"><svg class="icon" width="24" height="24"><use href="#i-hand"></use></svg></span>
+        <span class="brand__text">
+          <strong>LSF AI</strong>
+          <span>Comprendre · Communiquer · Inclure</span>
+        </span>
+      </a>
+      <nav class="nav__menu" id="menu-principal" aria-label="Navigation principale">
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="reconnaissance.html" aria-current="page">Reconnaissance</a></li>
+          <li><a href="traducteur.html">Traducteur</a></li>
+          <li><a href="resultats.html">Résultats</a></li>
+          <li><a href="apprentissage.html">Apprentissage</a></li>
+          <li><a href="dictionnaire.html">Dictionnaire</a></li>
+          <li><a href="collecte.html">Collecte</a></li>
+          <li><a href="donnees.html">Données</a></li>
+          <li><a href="apropos.html">À propos</a></li>
+        </ul>
+      </nav>
+      <button class="nav__burger" type="button" aria-expanded="false" aria-controls="menu-principal">Menu</button>
+    </div>
+  </header>
+
+  <main id="contenu">
+
+    <section class="page-head">
+      <div class="container">
+        <div class="badge-row">
+          <span class="badge badge--info">Reconnaissance réelle</span>
+          <span class="badge badge--sim">Mode démo simulé</span>
+        </div>
+        <h1>Reconnaissance</h1>
+        <p class="lead">Le <strong>mode caméra</strong> exécute une reconnaissance <strong>réelle dans le navigateur</strong>&nbsp;: MediaPipe Hands détecte vos points de repère, puis le modèle public d'alphabet LSF (26 lettres, Apache-2.0) et un appariement kNN sur des mots courants identifient votre signe. Rien n'est enregistré ni envoyé. Le <strong>mode démo</strong> simule des prédictions sans caméra.</p>
+        <p class="page-head__meta"><svg class="icon" width="16" height="16" aria-hidden="true" style="vertical-align:-3px"><use href="#i-info"></use></svg> Variante statique du même écran, avec scénario pédagogique&nbsp;: <a href="modele.html">Reconnaissance avec le modèle</a> · Sources et limites&nbsp;: <a href="donnees.html">page Données</a></p>
+      </div>
+    </section>
+
+    <section class="section" aria-label="Espace de reconnaissance">
+      <div class="container">
+        <div class="recon-layout">
+
+          <!-- ===== Colonne caméra ===== -->
+          <div>
+            <div class="mode-toggle">
+              <div class="segmented" role="group" aria-label="Source d'entrée de la reconnaissance">
+                <button type="button" id="mode-demo" aria-pressed="true">Mode démo</button>
+                <button type="button" id="mode-camera" aria-pressed="false">Caméra</button>
+              </div>
+              <p class="mode-help" id="mode-help">Le mode démo simule des prédictions sans caméra — idéal pour la démonstration.</p>
+              <label class="small" style="display:flex;gap:8px;align-items:center;margin-top:8px"><input type="checkbox" id="opt-alphabet" checked> Reconnaître les lettres (alphabet)</label>
+              <label class="small" style="display:flex;gap:8px;align-items:center;margin-top:8px">Qui décide du mot ?
+                <select id="opt-moteur" aria-describedby="moteur-info"><option value="dtw">Comparaison DTW (par défaut)</option><option value="reseau">Réseau de neurones entraîné</option></select></label>
+              <p class="small muted" id="moteur-info" role="status">Par défaut le mot affiché vient du DTW ; le réseau n’est qu’un second avis.</p>
+              <p class="small muted" id="perso-info" role="status">Signes personnels : chargement…</p>
+              <label class="small" style="display:flex;gap:8px;align-items:center">Sensibilité (signes personnels)
+                <input type="range" id="perso-sens" min="1.2" max="4" step="0.1" value="1.5" aria-describedby="perso-debug"> <span id="perso-sens-val">1,5</span></label>
+              <p class="small muted" id="perso-debug" aria-live="off">Diagnostic : en attente d'un geste…</p>
+            </div>
+
+            <div class="card">
+              <div class="viewport">
+                <video id="camera-video" autoplay playsinline muted hidden></video>
+                <canvas id="camera-canvas" hidden aria-hidden="true"></canvas>
+                <svg class="skeleton" viewBox="0 0 400 300" role="img" aria-label="Illustration : points de repère d'une main droite (simulés)" preserveAspectRatio="xMidYMid meet">
+                  <rect width="400" height="300" fill="#0D1730"/>
+                  <g stroke="#31436F" stroke-width="2" opacity=".9" fill="none">
+                    <path d="M20 44V28a8 8 0 0 1 8-8h16"/><path d="M380 44V28a8 8 0 0 0-8-8h-16"/>
+                    <path d="M20 256v16a8 8 0 0 0 8 8h16"/><path d="M380 256v16a8 8 0 0 1-8 8h-16"/>
+                  </g>
+                  <g stroke="#6E9BFF" stroke-width="2.6" stroke-linecap="round" fill="none" opacity=".95">
+                    <path d="M200 252L152 232M152 232l-24-28M128 204l-14-28M114 176l-4-26"/>
+                    <path d="M200 252L170 158M170 158l-8-38M162 120l-4-25M158 95l-2-23"/>
+                    <path d="M200 252L198 150M198 150l-2-44M196 106l-1-28M195 78l-1-24"/>
+                    <path d="M200 252L224 156M224 156l4-42M228 114l2-28M230 86l2-24"/>
+                    <path d="M200 252L248 170M248 170l10-32M258 138l5-22M263 116l3-18"/>
+                    <path d="M170 158h28M198 150h26M224 156h24"/>
+                  </g>
+                  <g fill="#EAF1FF">
+                    <circle cx="200" cy="252" r="3.2"/><circle cx="152" cy="232" r="3.2"/><circle cx="128" cy="204" r="3.2"/><circle cx="114" cy="176" r="3.2"/>
+                    <circle cx="170" cy="158" r="3.2"/><circle cx="162" cy="120" r="3.2"/><circle cx="158" cy="95" r="3.2"/>
+                    <circle cx="198" cy="150" r="3.2"/><circle cx="196" cy="106" r="3.2"/><circle cx="195" cy="78" r="3.2"/>
+                    <circle cx="224" cy="156" r="3.2"/><circle cx="228" cy="114" r="3.2"/><circle cx="230" cy="86" r="3.2"/>
+                    <circle cx="248" cy="170" r="3.2"/><circle cx="258" cy="138" r="3.2"/><circle cx="263" cy="116" r="3.2"/>
+                  </g>
+                  <g fill="#9F8BFF">
+                    <circle cx="110" cy="150" r="4.6"/><circle cx="156" cy="72" r="4.6"/><circle cx="194" cy="54" r="4.6"/><circle cx="232" cy="62" r="4.6"/><circle cx="266" cy="98" r="4.6"/>
+                  </g>
+                </svg>
+                <div class="viewport__badges">
+                  <span class="badge badge--sim" id="badge-source">Simulation</span>
+                  <span class="badge badge--on-dark" id="badge-viewport">Mode démo</span>
+                </div>
+                <div class="viewport__state" id="viewport-overlay" aria-live="polite"></div>
+                <span class="viewport__tag">Aucune image ni vidéo n'est enregistrée</span>
+              </div>
+
+              <div class="controls">
+                <button type="button" class="btn btn--primary" id="btn-demarrer"><svg class="icon" width="18" height="18" aria-hidden="true"><use href="#i-play"></use></svg>Démarrer</button>
+                <button type="button" class="btn btn--secondary" id="btn-arreter" disabled><svg class="icon" width="18" height="18" aria-hidden="true"><use href="#i-stop"></use></svg>Arrêter</button>
+                <button type="button" class="btn btn--secondary" id="btn-pause" disabled><svg class="icon" width="18" height="18" aria-hidden="true"><use href="#i-pause"></use></svg><span id="btn-pause-libelle">Pause</span></button>
+                <button type="button" class="btn btn--secondary" id="btn-effacer"><svg class="icon" width="18" height="18" aria-hidden="true"><use href="#i-eraser"></use></svg>Effacer</button>
+                <button type="button" class="btn btn--secondary" id="btn-redemarrer"><svg class="icon" width="18" height="18" aria-hidden="true"><use href="#i-refresh"></use></svg>Redémarrer</button>
+              </div>
+            </div>
+
+            <div class="card card--tint states-help">
+              <div>
+                <h2 class="panel-title">Prévisualisation des états (démo)</h2>
+                <p class="muted small">Ces boutons forcent l'affichage de chaque état de l'interface, pour la démonstration sans matériel.</p>
+              </div>
+              <div class="chip-row">
+                <button type="button" class="chip" data-etat="demande">Demande d'accès</button>
+                <button type="button" class="chip" data-etat="refuse">Accès refusé</button>
+                <button type="button" class="chip" data-etat="absent">Caméra absente</button>
+                <button type="button" class="chip" data-etat="chargement">Chargement</button>
+                <button type="button" class="chip" data-etat="vide">Cadre vide</button>
+                <button type="button" class="chip" data-etat="actif">Actif</button>
+                <button type="button" class="chip" data-etat="horsLigne">Suivi indisponible</button>
+              </div>
+            </div>
+
+            <p class="privacy-note"><svg class="icon" width="18" height="18" aria-hidden="true"><use href="#i-lock"></use></svg>En mode caméra, le flux reste sur votre appareil&nbsp;: MediaPipe Hands et les modèles s'exécutent localement (wasm embarqué), aucune trame n'est envoyée ni stockée. Sous 60&nbsp;% de confiance, «&nbsp;Signe incertain&nbsp;» s'affiche plutôt qu'un résultat erroné.</p>
+          </div>
+
+          <!-- ===== Colonne résultats ===== -->
+          <aside class="results-col" aria-label="Résultats de la reconnaissance">
+            <div class="card" id="bloc-resultat" aria-live="polite">
+              <h2 class="panel-title">Résultat</h2>
+              <p class="result-word" id="mot-reconnu">—</p>
+              <p class="result-meaning" id="mot-signification">Le signe reconnu apparaîtra ici. Reconnus : alphabet LSF, 28 mots expérimentaux, et les signes que vous avez enregistrés sur la page Collecte (≥ 3 prises).</p>
+              <div class="confidence">
+                <div class="progress progress--lg" role="progressbar" aria-label="Confiance de la prédiction" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="barre-confiance">
+                  <div class="progress__fill" id="barre-confiance-fill" style="width:0%"></div>
+                </div>
+                <span class="confidence__value" id="confiance-valeur">0&nbsp;%</span>
+              </div>
+              <div class="result-meta">
+                <span class="badge badge--sim" id="badge-sim-resultat">Simulation</span>
+                <span class="badge badge--warn" id="badge-incertain" hidden><svg class="icon" width="13" height="13" aria-hidden="true"><use href="#i-alert"></use></svg>Signe incertain</span>
+                <span class="badge" id="badge-source-resultat" hidden></span>
+              </div>
+              <div class="result-actions">
+                <button type="button" class="btn btn--primary btn--block" id="btn-traducteur"><svg class="icon" width="18" height="18" aria-hidden="true"><use href="#i-send"></use></svg>Envoyer vers le traducteur</button>
+                <div class="badge-row" style="margin-top:8px">
+                  <button type="button" class="btn btn--secondary" id="btn-ecouter" style="flex:1"><svg class="icon" width="18" height="18" aria-hidden="true"><use href="#i-speaker"></use></svg>Écouter le mot</button>
+                  <button type="button" class="btn btn--secondary" id="btn-copier" style="flex:1"><svg class="icon" width="18" height="18" aria-hidden="true"><use href="#i-copy"></use></svg>Copier</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="card" id="bloc-phrase">
+              <h2 class="panel-title">Phrase (mot à mot)</h2>
+              <p class="muted small">Chaque signe reconnu parmi vos signes enregistrés s'ajoute ici. Ce n'est pas une traduction de phrase : signez un mot, faites une courte pause, puis le suivant.</p>
+              <textarea id="phrase-reco" rows="3" placeholder="Les mots reconnus apparaissent ici" style="width:100%;padding:12px 16px;border:1px solid #9FB3E8;border-radius:12px;font:inherit"></textarea>
+              <p class="small muted" id="segment-etat" role="status" aria-live="polite">En attente d'un signe. Baissez la main ou sortez-la du cadre entre deux mots.</p>
+              <div class="badge-row" style="margin-top:8px">
+                <button type="button" class="btn btn--secondary" id="phrase-ecouter">Écouter</button>
+                <button type="button" class="btn btn--secondary" id="phrase-copier">Copier</button>
+                <button type="button" class="btn btn--secondary" id="phrase-effacer">Effacer</button>
+                <button type="button" class="btn btn--secondary" id="phrase-reformuler">Reformuler en français</button>
+              </div>
+              <div id="reformule-bloc" hidden style="margin-top:10px">
+                <span class="badge badge--sim">Suggestion automatique · règles simples · à vérifier</span>
+                <p id="reformule-texte" style="margin:6px 0 2px;font-weight:600"></p>
+                <p class="small muted" id="reformule-regles"></p>
+              </div>
+            </div>
+
+            <div class="card" id="bloc-explication">
+              <h2 class="panel-title">Pourquoi ce mot ?</h2>
+              <p class="muted small">Les trois signes enregistrés les plus proches de votre geste (distance ÷ seuil), et la trajectoire du bout de l'index : votre geste (violet) contre l'enregistrement retenu (gris pointillé).</p>
+              <div id="expl-classement" aria-live="off"><p class="muted small">Signez pour voir l'explication.</p></div>
+              <canvas id="expl-canvas" width="360" height="190" style="max-width:100%;border:1px solid #D6E2FA;border-radius:12px" role="img" aria-label="Trajectoire du bout de l'index : geste en direct et enregistrement retenu"></canvas>
+              <p class="small muted" id="expl-nn"></p>
+            </div>
+
+            <div class="card">
+              <h2 class="panel-title">Signes récents</h2>
+              <ul class="history-list" id="liste-historique"></ul>
+              <p class="history-empty" id="historique-vide">Aucun signe reconnu pour le moment. Démarrez la reconnaissance pour alimenter cette liste.</p>
+            </div>
+          </aside>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html">
+            <span class="brand__mark" aria-hidden="true"><svg class="icon" width="24" height="24"><use href="#i-hand"></use></svg></span>
+            <span class="brand__text">
+              <strong>LSF AI</strong>
+              <span>Comprendre · Communiquer · Inclure</span>
+            </span>
+          </a>
+          <p>Prototype de reconnaissance de signes isolés de la Langue des Signes Française, développé dans le cadre d'un projet de Master 1 en intelligence artificielle.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Projet</h3>
+          <ul>
+            <li><a href="reconnaissance.html">Reconnaissance</a></li>
+          <li><a href="traducteur.html">Traducteur</a></li>
+            <li><a href="resultats.html">Résultats</a></li>
+          <li><a href="apprentissage.html">Apprentissage</a></li>
+            <li><a href="dictionnaire.html">Dictionnaire</a></li>
+            <li><a href="collecte.html">Collecte</a></li>
+            <li><a href="donnees.html">Données</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Informations</h3>
+          <ul>
+            <li><a href="apropos.html">À propos</a></li>
+            <li><a href="resultats.html#protocole">Protocole et limites</a></li>
+            <li><a href="https://dico.elix-lsf.fr" target="_blank" rel="noopener">Elix — dictionnaire LSF<svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-external"></use></svg></a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="footer-disclaimer"><strong>Avertissement&nbsp;:</strong> Prototype de recherche académique. Les prédictions peuvent être erronées et ne constituent pas une traduction fiable. Aucune vidéo n'est enregistrée sans consentement explicite.</p>
+      <div class="footer-bottom">
+        <span>© 2026 LSF AI — Master 1 Intelligence Artificielle</span>
+        <span>La reconnaissance de signes isolés n'est pas une traduction de phrases complètes.</span>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

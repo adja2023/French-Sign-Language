@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LSF AI — Données et corpus</title>
+  <meta name="description" content="Sources de données du projet LSF AI : 1 140 vidéos LSF embarquées (LSF_data, MIT), Dico Elix (27 904 signes), corpus de recherche MEDIAPI-SKEL, Mediapi-RGB, Matignon-LSF, Dicta-Sign — licences, accès et pipeline d'entraînement. Aucune donnée ASL.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/main.js" defer></script>
+  <script src="js/lexique-data.js" defer></script>
+  <script src="js/alphabet-model.js" defer></script>
+  <script src="js/mots-reference.js" defer></script>
+  <script src="js/lsf-service.js" defer></script>
+  <script src="js/donnees.js" defer></script>
+</head>
+<body>
+
+  <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-hand" viewBox="0 0 24 24"><path d="M7.5 11.5V5.8a1.5 1.5 0 0 1 3 0V11"/><path d="M10.5 11V4.6a1.5 1.5 0 0 1 3 0V11"/><path d="M13.5 11V6a1.5 1.5 0 0 1 3 0v6.2"/><path d="M16.5 12.2c1.6.7 2.2 1.7 1.6 3.1-.7 1.9-1.5 3.3-2.8 4.4-1.2 1-2.5 1.5-4.2 1.5-2.3 0-3.6-.8-4.9-2.8l-2.3-3.5c-.7-1.1.6-2.4 1.7-1.6l1.9 1.4"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.5l6.5 2.6v4.9c0 4.2-2.7 7.3-6.5 8.5-3.8-1.2-6.5-4.3-6.5-8.5V6.1L12 3.5z"/><path d="M9.3 11.7l2 2 3.4-3.6"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4.5 19.5h15"/><path d="M7 19.5V13"/><path d="M11.5 19.5V7.5"/><path d="M16 19.5V10.5"/></symbol>
+    <symbol id="i-access" viewBox="0 0 24 24"><circle cx="12" cy="5.6" r="1.9"/><path d="M5.5 10.2c2.1.7 4.3 1 6.5 1s4.4-.3 6.5-1"/><path d="M12 11.2v4.6"/><path d="M12 15.8l-2.8 4.4"/><path d="M12 15.8l2.8 4.4"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4.5 9A2.5 2.5 0 0 1 7 6.5h1.4l1.4-1.8h4.4l1.4 1.8H17A2.5 2.5 0 0 1 19.5 9v7a2.5 2.5 0 0 1-2.5 2.5H7A2.5 2.5 0 0 1 4.5 16V9z"/><circle cx="12" cy="12.3" r="2.9"/></symbol>
+    <symbol id="i-speaker" viewBox="0 0 24 24"><path d="M4.5 9.7v4.6h3.1l4.4 3.4V6.3L7.6 9.7H4.5z"/><path d="M15 9.6a3.8 3.8 0 0 1 0 4.8"/><path d="M17.6 7.3a7.2 7.2 0 0 1 0 9.4"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="10.5" height="10.5" rx="2"/><path d="M6.5 14.5h-.3a1.7 1.7 0 0 1-1.7-1.7V6.2a1.7 1.7 0 0 1 1.7-1.7h6.6a1.7 1.7 0 0 1 1.7 1.7v.3"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="5.5"/><path d="M15.2 15.2l4.3 4.3"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M5 7.2h14"/><path d="M9.4 7.2V5.4h5.2v1.8"/><path d="M6.8 7.2l.9 11.4A1.6 1.6 0 0 0 9.3 20h5.4a1.6 1.6 0 0 0 1.6-1.4l.9-11.4"/><path d="M10.2 10.6v6"/><path d="M13.8 10.6v6"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4.5 12h14"/><path d="M13 6.5l5.5 5.5-5.5 5.5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.6l4.4 4.4L19 7.4"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4.2L21 19.8H3L12 4.2z"/><path d="M12 10v4"/><path d="M12 16.6h.01"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8.5 6.2l9.5 5.8-9.5 5.8V6.2z"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1.5"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9.2 6.5v11"/><path d="M14.8 6.5v11"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.1-5.2"/><path d="M19.6 4v3.3h-3.3"/></symbol>
+    <symbol id="i-eraser" viewBox="0 0 24 24"><path d="M8.5 18.5l-4-4a1.8 1.8 0 0 1 0-2.5l7-7a1.8 1.8 0 0 1 2.5 0l4.5 4.5a1.8 1.8 0 0 1 0 2.5l-6.5 6.5H8.5z"/><path d="M12.5 7l4.5 4.5"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M20 4.5L4.8 11.2l5.4 1.9 1.8 5.8L20 4.5z"/><path d="M10.2 13.1l9.8-8.6"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 11v5"/><path d="M12 8.2h.01"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5.5" y="10.5" width="13" height="9" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/><path d="M12 14v2.5"/></symbol>
+    <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="2.6"/><path d="M5 6v12c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6V6"/><path d="M5 12c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6"/></symbol>
+    <symbol id="i-mesh" viewBox="0 0 24 24"><circle cx="6.5" cy="7" r="1.4"/><circle cx="12" cy="5.5" r="1.4"/><circle cx="17.5" cy="8.5" r="1.4"/><circle cx="12" cy="17" r="1.4"/><path d="M7.7 7.4l3-1.3M13.3 6.2l3 .9M8 8.1l3 7.6M16.4 9.7l-3 6.2M12 7v8.6"/></symbol>
+    <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/><rect x="10.2" y="10.2" width="3.6" height="3.6"/><path d="M9 2.8v3M15 2.8v3M9 18.2v3M15 18.2v3M2.8 9h3M2.8 15h3M18.2 9h3M18.2 15h3"/></symbol>
+    <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4.5 15.5a7.5 7.5 0 1 1 15 0"/><path d="M12 15.5l3.6-4.6"/><circle cx="12" cy="15.5" r="1.2"/></symbol>
+    <symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 3.5V8"/><path d="M15 3.5V8"/><path d="M6.5 8h11v3a5.5 5.5 0 0 1-11 0V8z"/><path d="M12 16.5V20.5"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 5.5h4.5V10"/><path d="M18.5 5.5L11 13"/><path d="M18.5 13.5v4a1.5 1.5 0 0 1-1.5 1.5H6.5A1.5 1.5 0 0 1 5 17.5V7a1.5 1.5 0 0 1 1.5-1.5h4"/></symbol>
+    <symbol id="i-film" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="13" rx="2"/><path d="M8.5 5.5v13"/><path d="M15.5 5.5v13"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#contenu">Aller au contenu principal</a>
+
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="index.html">
+        <span class="brand__mark" aria-hidden="true"><svg class="icon" width="24" height="24"><use href="#i-hand"></use></svg></span>
+        <span class="brand__text">
+          <strong>LSF AI</strong>
+          <span>Comprendre · Communiquer · Inclure</span>
+        </span>
+      </a>
+      <nav class="nav__menu" id="menu-principal" aria-label="Navigation principale">
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="reconnaissance.html">Reconnaissance</a></li>
+          <li><a href="resultats.html">Résultats</a></li>
+          <li><a href="apprentissage.html">Apprentissage</a></li>
+          <li><a href="dictionnaire.html">Dictionnaire</a></li>
+          <li><a href="collecte.html">Collecte</a></li>
+          <li><a href="donnees.html" aria-current="page">Données</a></li>
+          <li><a href="apropos.html">À propos</a></li>
+        </ul>
+      </nav>
+      <button class="nav__burger" type="button" aria-expanded="false" aria-controls="menu-principal">Menu</button>
+    </div>
+  </header>
+
+  <main id="contenu">
+
+    <section class="page-head">
+      <div class="container">
+        <div class="badge-row">
+          <span class="badge badge--success">Données réelles</span>
+          <span class="badge badge--info">Aucune donnée ASL</span>
+        </div>
+        <h1>Données et corpus</h1>
+        <p class="lead">D'où viennent les vidéos, les définitions et les modèles de ce prototype&nbsp;? Cette page documente <strong>chaque source</strong>, sa licence et son usage, ainsi que le chemin d'entraînement vers des corpus de recherche plus grands. Règle absolue du projet&nbsp;: <strong>de la LSF uniquement</strong> — jamais de données ASL présentées comme de la LSF.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-label="Chiffres clés">
+      <div class="container">
+        <div class="stats-grid" id="stat-grille">
+          <div class="card stat-card">
+            <span class="stat-value" id="stat-videos">1 140</span>
+            <span class="stat-label">vidéos de signes LSF embarquées (LSF_data, licence MIT)</span>
+          </div>
+          <div class="card stat-card">
+            <span class="stat-value" id="stat-mots">1 093</span>
+            <span class="stat-label">mots documentés dans le dictionnaire hors ligne</span>
+          </div>
+          <div class="card stat-card">
+            <span class="stat-value">27 904</span>
+            <span class="stat-label">signes accessibles en ligne via le Dico Elix</span>
+          </div>
+          <div class="card stat-card">
+            <span class="stat-value">26 + 28</span>
+            <span class="stat-label">lettres d'alphabet + mots reconnus réellement par caméra</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-label="Données embarquées dans le projet">
+      <div class="container">
+        <h2 class="section-title">Ce que contient ce projet (hors ligne)</h2>
+        <div class="card">
+          <div class="table-wrap">
+            <table class="data-table">
+              <caption class="visually-hidden">Données embarquées dans le dossier du projet</caption>
+              <thead>
+                <tr><th scope="col">Dossier / fichier</th><th scope="col">Contenu</th><th scope="col">Taille</th><th scope="col">Source et licence</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>videos/</code></td>
+                  <td>1 140 vidéos .webm de signes LSF, un fichier par mot (collections « LSF @ Éducation nationale », « Laura Jauvert signe », Elix)</td>
+                  <td>≈ 90 Mo</td>
+                  <td><a href="https://huggingface.co/datasets/Langue-des-signes-francaise/LSF_data" target="_blank" rel="noopener">LSF_data (Hugging Face)<svg class="icon" width="13" height="13" aria-hidden="true"><use href="#i-external"></use></svg></a> — licence <strong>MIT</strong></td>
+                </tr>
+                <tr>
+                  <td><code>js/lexique-data.js</code></td>
+                  <td>Lexique généré : mots, catégories automatiques, chemins de vidéos, définitions françaises et liens Elix (instantané de l'API publique du Dico Elix, 983 mots enrichis)</td>
+                  <td>≈ 0,8 Mo</td>
+                  <td>Généré par <code>scripts/build_lexique.py</code> — définitions © <a href="https://dico.elix-lsf.fr" target="_blank" rel="noopener">Elix / Signes de sens<svg class="icon" width="13" height="13" aria-hidden="true"><use href="#i-external"></use></svg></a></td>
+                </tr>
+                <tr>
+                  <td><code>js/alphabet-model.js</code></td>
+                  <td>Modèle d'alphabet LSF dactylologique : 26 lettres, architecture 60 → 128 → 64 → 26 (ReLU + softmax), entrée = 20 points MediaPipe autour du poignet. Référence publiée : 93 % sur 5 signeurs jamais vus</td>
+                  <td>≈ 130 Ko</td>
+                  <td><a href="https://huggingface.co/CodeEliott/lsf-alphabet" target="_blank" rel="noopener">CodeEliott/lsf-alphabet<svg class="icon" width="13" height="13" aria-hidden="true"><use href="#i-external"></use></svg></a> — licence <strong>Apache-2.0</strong></td>
+                </tr>
+                <tr>
+                  <td><code>js/mots-reference.js</code></td>
+                  <td>Vecteurs de référence (28 mots courants) extraits par MediaPipe des vidéos LSF_data — utilisés par le kNN du mode caméra</td>
+                  <td>≈ 30 Ko</td>
+                  <td>Extrait par <code>scripts/build_mots_reference.py</code> depuis LSF_data (MIT)</td>
+                </tr>
+                <tr>
+                  <td><code>js/mediapipe-wasm/</code></td>
+                  <td>MediaPipe Tasks Vision (wasm SIMD + non-SIMD) et modèle de points de repère <code>hand_landmarker.task</code> — exécution 100 % locale</td>
+                  <td>≈ 26 Mo</td>
+                  <td><a href="https://ai.google.dev/edge/mediapipe" target="_blank" rel="noopener">MediaPipe<svg class="icon" width="13" height="13" aria-hidden="true"><use href="#i-external"></use></svg></a> — licence <strong>Apache-2.0</strong></td>
+                </tr>
+                <tr>
+                  <td><code>entrainement/</code></td>
+                  <td>Scripts Python d'extraction de points de repère, notebook d'entraînement prêt pour Kaggle (GPU gratuit), requirements</td>
+                  <td>&lt; 1 Mo</td>
+                  <td>Écrits pour ce projet — réutilisables avec les corpus ci-dessous</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p class="muted small" style="margin-top:12px">Vérification en direct du lexique embarqué&nbsp;: <span id="verif-lexique">calcul…</span></p>
+      </div>
+    </section>
+
+    <section class="section" aria-label="Corpus de recherche LSF">
+      <div class="container">
+        <h2 class="section-title">Aller plus loin&nbsp;: les grands corpus de recherche LSF</h2>
+        <p>Ces corpus dépassent très largement les 1 140 vidéos embarquées. Ils servent à entraîner des modèles continus (phrases, pas seulement signes isolés). Les scripts du dossier <code>entrainement/</code> sont prêts à les exploiter — le notebook est conçu pour les <strong>GPU gratuits de Kaggle</strong>.</p>
+        <div class="card">
+          <div class="table-wrap">
+            <table class="data-table">
+              <caption class="visually-hidden">Corpus de recherche en langue des signes française</caption>
+              <thead>
+                <tr><th scope="col">Corpus</th><th scope="col">Taille</th><th scope="col">Contenu</th><th scope="col">Accès</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="cell-strong">Mediapi-RGB</td>
+                  <td>≈ 86 h de vidéo</td>
+                  <td>Plus grand corpus vidéo LSF avec traduction, sous-titres français alignés (bulletins d'information de Média'Pi!)</td>
+                  <td>DOI <a href="https://doi.org/10.25578/J5DG3W" target="_blank" rel="noopener">10.25578/J5DG3W<svg class="icon" width="13" height="13" aria-hidden="true"><use href="#i-external"></use></svg></a> — vidéos originales sous accord avec Média'Pi</td>
+                </tr>
+                <tr>
+                  <td class="cell-strong">MEDIAPI-SKEL</td>
+                  <td>27 h — 368 vidéos</td>
+                  <td>Squelettes 2D (135 points OpenPose, version MediaPipe Holistic incluse) + sous-titres WebVTT alignés&nbsp;: les points de repère sont déjà extraits — <strong>point de départ recommandé</strong></td>
+                  <td><a href="https://hdl.handle.net/11403/mediapi-skel/v2" target="_blank" rel="noopener">Ortolang (handle)<svg class="icon" width="13" height="13" aria-hidden="true"><use href="#i-external"></use></svg></a> — <strong>CC BY-NC 4.0</strong>, recherche et enseignement</td>
+                </tr>
+                <tr>
+                  <td class="cell-strong">Matignon-LSF</td>
+                  <td>39 h</td>
+                  <td>Discours gouvernementaux interprétés en LSF, vidéo + audio français alignés</td>
+                  <td><a href="https://aclanthology.org/2024.signlang-1.10.pdf" target="_blank" rel="noopener">Article LREC-COLING 2024 (ACL)<svg class="icon" width="13" height="13" aria-hidden="true"><use href="#i-external"></use></svg></a> — accès sur demande</td>
+                </tr>
+                <tr>
+                  <td class="cell-strong">Dicta-Sign-LSF-v2</td>
+                  <td>≈ 8 h de dialogues</td>
+                  <td>Dialogues naturels en LSF (16 signeurs sourds), annotations lexicales détaillées, baseline de reconnaissance publiée</td>
+                  <td><a href="https://www.sign-lang.uni-hamburg.de/lr/compendium/corpus/dictasignlsfv2.html" target="_blank" rel="noopener">Fiche SL Data Compendium<svg class="icon" width="13" height="13" aria-hidden="true"><use href="#i-external"></use></svg></a> — inscription Ortolang</td>
+                </tr>
+                <tr>
+                  <td class="cell-strong">LSFB <span class="badge badge--warn">Autre langue</span></td>
+                  <td>Continu + isolé, 50 im/s</td>
+                  <td><strong>Langue des signes de Belgique francophone</strong> — proche mais différente de la LSF&nbsp;: utilisable pour la méthodologie ou le transfert, à étiqueter « LSFB » sans jamais la présenter comme de la LSF</td>
+                  <td><a href="https://github.com/LSFB-Team/lsfb-dataset" target="_blank" rel="noopener">LSFB-Team / lsfb-dataset<svg class="icon" width="13" height="13" aria-hidden="true"><use href="#i-external"></use></svg></a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p class="muted small" style="margin-top:12px">Répertoire général des corpus&nbsp;: <a href="https://www.sign-lang.uni-hamburg.de/lr/compendium/" target="_blank" rel="noopener">SL Data Compendium (Université de Hambourg)<svg class="icon" width="13" height="13" aria-hidden="true"><use href="#i-external"></use></svg></a>.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-label="Kaggle et ASL">
+      <div class="container">
+        <div class="dico-layout">
+          <div class="card card--tint">
+            <h2 class="panel-title">Kaggle&nbsp;: à quoi il sert vraiment ici</h2>
+            <p>Kaggle ne propose pas de dataset LSF dédié&nbsp;: les grands jeux de données de langue des signes y sont principalement en <strong>ASL</strong> (alphabet, compétitions de signes isolés). Deux usages légitimes dans ce projet&nbsp;:</p>
+            <ul style="margin: 8px 0 0 18px; color: var(--muted)">
+              <li><strong>GPU gratuits</strong>&nbsp;: les notebooks Kaggle entraînent vos modèles LSF (points de repère de MEDIAPI-SKEL, etc.) sans carte graphique personnelle&nbsp;;</li>
+              <li><strong>expériences clairement étiquetées</strong>&nbsp;: un modèle ASL peut servir d'outil d'étude (architecture, transfert) — mais jamais comme dictionnaire ou démo présentée comme de la LSF.</li>
+            </ul>
+            <p class="detail-lsf" style="margin-top:12px">Règle du projet&nbsp;: <strong>aucune donnée ASL dans le lexique, les modèles diffusés ou les démonstrations</strong>. L'alphabet dactylologique diffère entre LSF et ASL&nbsp;; confondre les deux est une erreur linguistique et culturelle.</p>
+          </div>
+          <div class="card card--tint">
+            <h2 class="panel-title">« 100 000 mots »&nbsp;: où en est réellement la LSF</h2>
+            <p>Aucun corpus documenté ne contient 100 000 signes LSF&nbsp;: le plus grand dictionnaire vivant, <strong>le Dico Elix, recense 27 904 signes</strong> (30 905 définitions traduites). Les corpus de recherche continus comptent des heures de flux (86 h pour Mediapi-RGB), pas des entrées lexicales.</p>
+            <p>Ce prototype couvre au maximum de ce qui est réellement documenté&nbsp;:</p>
+            <ul style="margin: 8px 0 0 18px; color: var(--muted)">
+              <li><strong>hors ligne</strong>&nbsp;: 1 093 mots avec vidéo + 26 lettres&nbsp;;</li>
+              <li><strong>en ligne</strong>&nbsp;: recherche dans les 27 904 signes d'Elix (page Dictionnaire)&nbsp;;</li>
+              <li><strong>à venir</strong>&nbsp;: chaque prise de la page Collecte augmente le nombre d'exemples par signe pour vos futurs modèles.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-label="Pipeline d'entraînement">
+      <div class="container">
+        <h2 class="section-title">Entraîner vos propres modèles</h2>
+        <div class="steps-grid">
+          <div class="card">
+            <h3>1. Extraire les points de repère</h3>
+            <p class="muted small"><code>entrainement/extraire_landmarks.py</code> parcourt un dossier de vidéos et produit un CSV de vecteurs MediaPipe (main signeuse, mêmes features que le modèle alphabet).</p>
+          </div>
+          <div class="card">
+            <h3>2. Entraîner sur Kaggle</h3>
+            <p class="muted small">Ouvrez <code>entrainement/entrainer_modele.ipynb</code> dans Kaggle (GPU T4/P100 gratuit), chargez MEDIAPI-SKEL, comparez kNN, MLP et LSTM/CTC, exportez un JSON de poids compatible navigateur.</p>
+          </div>
+          <div class="card">
+            <h3>3. Brancher dans le site</h3>
+            <p class="muted small">Remplacez le corps de <code>predict()</code> dans <code>js/lsf-service.js</code> (point d'intégration unique) ou servez votre FastAPI&nbsp;: les signatures des méthodes restent identiques.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html">
+            <span class="brand__mark" aria-hidden="true"><svg class="icon" width="24" height="24"><use href="#i-hand"></use></svg></span>
+            <span class="brand__text">
+              <strong>LSF AI</strong>
+              <span>Comprendre · Communiquer · Inclure</span>
+            </span>
+          </a>
+          <p>Prototype de reconnaissance de signes isolés de la Langue des Signes Française, développé dans le cadre d'un projet de Master 1 en intelligence artificielle.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Projet</h3>
+          <ul>
+            <li><a href="reconnaissance.html">Reconnaissance</a></li>
+            <li><a href="resultats.html">Résultats</a></li>
+          <li><a href="apprentissage.html">Apprentissage</a></li>
+            <li><a href="dictionnaire.html">Dictionnaire</a></li>
+            <li><a href="collecte.html">Collecte</a></li>
+            <li><a href="donnees.html">Données</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Informations</h3>
+          <ul>
+            <li><a href="apropos.html">À propos</a></li>
+            <li><a href="donnees.html" aria-current="page">Données et corpus</a></li>
+            <li><a href="resultats.html#protocole">Protocole et limites</a></li>
+            <li><a href="https://dico.elix-lsf.fr" target="_blank" rel="noopener">Elix — dictionnaire LSF<svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-external"></use></svg></a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="footer-disclaimer"><strong>Avertissement&nbsp;:</strong> Prototype de recherche académique. Les prédictions peuvent être erronées et ne constituent pas une traduction fiable. Aucune vidéo n'est enregistrée sans consentement explicite.</p>
+      <div class="footer-bottom">
+        <span>© 2026 LSF AI — Master 1 Intelligence Artificielle</span>
+        <span>La reconnaissance de signes isolés n'est pas une traduction de phrases complètes.</span>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,2 @@
+Ces tests utilisent des DONNÉES DE PRATIQUE générées à partir des vidéos du dictionnaire (variantes artificielles).
+Elles servent uniquement à vérifier que le code fonctionne. AUCUN chiffre issu de ces tests ne doit figurer dans le mémoire.

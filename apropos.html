@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LSF AI — À propos</title>
+  <meta name="description" content="Objectif de recherche, pipeline technique, sources de données et licences, limites du prototype LSF AI (Master 1 Intelligence Artificielle).">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+
+  <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-hand" viewBox="0 0 24 24"><path d="M7.5 11.5V5.8a1.5 1.5 0 0 1 3 0V11"/><path d="M10.5 11V4.6a1.5 1.5 0 0 1 3 0V11"/><path d="M13.5 11V6a1.5 1.5 0 0 1 3 0v6.2"/><path d="M16.5 12.2c1.6.7 2.2 1.7 1.6 3.1-.7 1.9-1.5 3.3-2.8 4.4-1.2 1-2.5 1.5-4.2 1.5-2.3 0-3.6-.8-4.9-2.8l-2.3-3.5c-.7-1.1.6-2.4 1.7-1.6l1.9 1.4"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.5l6.5 2.6v4.9c0 4.2-2.7 7.3-6.5 8.5-3.8-1.2-6.5-4.3-6.5-8.5V6.1L12 3.5z"/><path d="M9.3 11.7l2 2 3.4-3.6"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4.5 19.5h15"/><path d="M7 19.5V13"/><path d="M11.5 19.5V7.5"/><path d="M16 19.5V10.5"/></symbol>
+    <symbol id="i-access" viewBox="0 0 24 24"><circle cx="12" cy="5.6" r="1.9"/><path d="M5.5 10.2c2.1.7 4.3 1 6.5 1s4.4-.3 6.5-1"/><path d="M12 11.2v4.6"/><path d="M12 15.8l-2.8 4.4"/><path d="M12 15.8l2.8 4.4"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4.5 9A2.5 2.5 0 0 1 7 6.5h1.4l1.4-1.8h4.4l1.4 1.8H17A2.5 2.5 0 0 1 19.5 9v7a2.5 2.5 0 0 1-2.5 2.5H7A2.5 2.5 0 0 1 4.5 16V9z"/><circle cx="12" cy="12.3" r="2.9"/></symbol>
+    <symbol id="i-speaker" viewBox="0 0 24 24"><path d="M4.5 9.7v4.6h3.1l4.4 3.4V6.3L7.6 9.7H4.5z"/><path d="M15 9.6a3.8 3.8 0 0 1 0 4.8"/><path d="M17.6 7.3a7.2 7.2 0 0 1 0 9.4"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="10.5" height="10.5" rx="2"/><path d="M6.5 14.5h-.3a1.7 1.7 0 0 1-1.7-1.7V6.2a1.7 1.7 0 0 1 1.7-1.7h6.6a1.7 1.7 0 0 1 1.7 1.7v.3"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="5.5"/><path d="M15.2 15.2l4.3 4.3"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M5 7.2h14"/><path d="M9.4 7.2V5.4h5.2v1.8"/><path d="M6.8 7.2l.9 11.4A1.6 1.6 0 0 0 9.3 20h5.4a1.6 1.6 0 0 0 1.6-1.4l.9-11.4"/><path d="M10.2 10.6v6"/><path d="M13.8 10.6v6"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4.5 12h14"/><path d="M13 6.5l5.5 5.5-5.5 5.5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.6l4.4 4.4L19 7.4"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4.2L21 19.8H3L12 4.2z"/><path d="M12 10v4"/><path d="M12 16.6h.01"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8.5 6.2l9.5 5.8-9.5 5.8V6.2z"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1.5"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9.2 6.5v11"/><path d="M14.8 6.5v11"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.1-5.2"/><path d="M19.6 4v3.3h-3.3"/></symbol>
+    <symbol id="i-eraser" viewBox="0 0 24 24"><path d="M8.5 18.5l-4-4a1.8 1.8 0 0 1 0-2.5l7-7a1.8 1.8 0 0 1 2.5 0l4.5 4.5a1.8 1.8 0 0 1 0 2.5l-6.5 6.5H8.5z"/><path d="M12.5 7l4.5 4.5"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M20 4.5L4.8 11.2l5.4 1.9 1.8 5.8L20 4.5z"/><path d="M10.2 13.1l9.8-8.6"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 11v5"/><path d="M12 8.2h.01"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5.5" y="10.5" width="13" height="9" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/><path d="M12 14v2.5"/></symbol>
+    <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="2.6"/><path d="M5 6v12c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6V6"/><path d="M5 12c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6"/></symbol>
+    <symbol id="i-mesh" viewBox="0 0 24 24"><circle cx="6.5" cy="7" r="1.4"/><circle cx="12" cy="5.5" r="1.4"/><circle cx="17.5" cy="8.5" r="1.4"/><circle cx="12" cy="17" r="1.4"/><path d="M7.7 7.4l3-1.3M13.3 6.2l3 .9M8 8.1l3 7.6M16.4 9.7l-3 6.2M12 7v8.6"/></symbol>
+    <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/><rect x="10.2" y="10.2" width="3.6" height="3.6"/><path d="M9 2.8v3M15 2.8v3M9 18.2v3M15 18.2v3M2.8 9h3M2.8 15h3M18.2 9h3M18.2 15h3"/></symbol>
+    <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4.5 15.5a7.5 7.5 0 1 1 15 0"/><path d="M12 15.5l3.6-4.6"/><circle cx="12" cy="15.5" r="1.2"/></symbol>
+    <symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 3.5V8"/><path d="M15 3.5V8"/><path d="M6.5 8h11v3a5.5 5.5 0 0 1-11 0V8z"/><path d="M12 16.5V20.5"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 5.5h4.5V10"/><path d="M18.5 5.5L11 13"/><path d="M18.5 13.5v4a1.5 1.5 0 0 1-1.5 1.5H6.5A1.5 1.5 0 0 1 5 17.5V7a1.5 1.5 0 0 1 1.5-1.5h4"/></symbol>
+    <symbol id="i-film" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="13" rx="2"/><path d="M8.5 5.5v13"/><path d="M15.5 5.5v13"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#contenu">Aller au contenu principal</a>
+
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="index.html">
+        <span class="brand__mark" aria-hidden="true"><svg class="icon" width="24" height="24"><use href="#i-hand"></use></svg></span>
+        <span class="brand__text">
+          <strong>LSF AI</strong>
+          <span>Comprendre · Communiquer · Inclure</span>
+        </span>
+      </a>
+      <nav class="nav__menu" id="menu-principal" aria-label="Navigation principale">
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="reconnaissance.html">Reconnaissance</a></li>
+          <li><a href="traducteur.html">Traducteur</a></li>
+          <li><a href="resultats.html">Résultats</a></li>
+          <li><a href="apprentissage.html">Apprentissage</a></li>
+          <li><a href="dictionnaire.html">Dictionnaire</a></li>
+          <li><a href="collecte.html">Collecte</a></li>
+          <li><a href="donnees.html">Données</a></li>
+          <li><a href="apropos.html" aria-current="page">À propos</a></li>
+        </ul>
+      </nav>
+      <button class="nav__burger" type="button" aria-expanded="false" aria-controls="menu-principal">Menu</button>
+    </div>
+  </header>
+
+  <main id="contenu">
+
+    <section class="page-head">
+      <div class="container">
+        <div class="badge-row">
+          <span class="badge badge--info">Projet de Master 1 · Intelligence artificielle</span>
+        </div>
+        <h1>À propos</h1>
+        <p class="lead">L'objectif de recherche, la chaîne de traitement, les sources de données et leurs licences, et les limites assumées.</p>
+      </div>
+    </section>
+
+    <section class="section" id="objectif" aria-labelledby="titre-objectif">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title" id="titre-objectif">Objectif de recherche</h2>
+        </div>
+        <div class="prose">
+          <p>Ce projet explore la <strong>reconnaissance automatique de signes isolés de la Langue des Signes Française (LSF)</strong> par vision par ordinateur. À partir des points de repère des mains extraits d'un flux caméra, plusieurs familles de modèles sont comparées pour identifier le signe produit et restituer le mot français correspondant.</p>
+          <p>Le périmètre est volontairement restreint&nbsp;: <strong>des signes isolés</strong> (alphabet LSF et mots courants en reconnaissance réelle&nbsp;; dictionnaire vidéo de 1 093 mots&nbsp;; recherche en ligne Elix), un signe à la fois, sans segmentation temporelle de la parole signée. Cette restriction rend l'objectif atteignable dans le cadre d'un projet de Master 1 tout en posant des fondations saines&nbsp;: un corpus documenté, un protocole d'évaluation par signataire et une interface honnête qui distingue toujours la simulation du réel.</p>
+          <p>La reconnaissance de signes isolés <strong>ne vaut pas traduction de phrases complètes</strong>. L'objectif est pédagogique et exploratoire&nbsp;: comprendre les apports et les limites des approches classiques (kNN, SVM, Random Forest, MLP) et temporelles (LSTM, 1D-CNN) sur des données de points de repère.</p>
+        </div>
+
+        <h2 class="section-title" style="margin-top:40px">Pipeline du projet</h2>
+        <div class="pipeline-grid">
+          <article class="card pipeline-card">
+            <svg class="icon" width="26" height="26" aria-hidden="true"><use href="#i-db"></use></svg>
+            <h3>Données</h3>
+            <p>Collecte de séquences de points de repère et jeux de données sous licence adaptée à la recherche.</p>
+          </article>
+          <span class="pipeline-arrow" aria-hidden="true"><svg class="icon" width="20" height="20"><use href="#i-arrow"></use></svg></span>
+          <article class="card pipeline-card">
+            <svg class="icon" width="26" height="26" aria-hidden="true"><use href="#i-mesh"></use></svg>
+            <h3>MediaPipe</h3>
+            <p>Extraction automatique des points de repère des mains (21 par main) — exécutée localement dans le navigateur (wasm embarqué) et côté Python pour construire les références.</p>
+          </article>
+          <span class="pipeline-arrow" aria-hidden="true"><svg class="icon" width="20" height="20"><use href="#i-arrow"></use></svg></span>
+          <article class="card pipeline-card">
+            <svg class="icon" width="26" height="26" aria-hidden="true"><use href="#i-cpu"></use></svg>
+            <h3>Modèles</h3>
+            <p>Embarqués et réels&nbsp;: alphabet LSF 60→128→64→26 (source publique Apache-2.0) + kNN cosinus sur 28 mots. Entraînement complémentaire prévu&nbsp;: SVM, Random Forest, MLP, LSTM/1D-CNN (notebook Kaggle).</p>
+          </article>
+          <span class="pipeline-arrow" aria-hidden="true"><svg class="icon" width="20" height="20"><use href="#i-arrow"></use></svg></span>
+          <article class="card pipeline-card">
+            <svg class="icon" width="26" height="26" aria-hidden="true"><use href="#i-gauge"></use></svg>
+            <h3>Évaluation</h3>
+            <p>Exactitude par signataire, matrice de confusion, analyse des confusions entre signes proches.</p>
+          </article>
+          <span class="pipeline-arrow" aria-hidden="true"><svg class="icon" width="20" height="20"><use href="#i-arrow"></use></svg></span>
+          <article class="card pipeline-card">
+            <svg class="icon" width="26" height="26" aria-hidden="true"><use href="#i-plug"></use></svg>
+            <h3>API</h3>
+            <p>Service FastAPI prévu pour relier le modèle entraîné à cette interface (via la couche LSFService).</p>
+          </article>
+        </div>
+        <p class="muted small" style="margin-top:16px">Le mode caméra exécute déjà une <strong>inférence réelle</strong> (alphabet + mots). L'API FastAPI reste <strong>prévue</strong>&nbsp;: la couche LSFService expose les mêmes signatures pour brancher votre backend sans toucher au reste.</p>
+      </div>
+    </section>
+
+    <section class="section section--tint" id="sources" aria-labelledby="titre-sources">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title" id="titre-sources">Sources de données et licences</h2>
+          <p class="section-sub">Seules des sources sous licence compatible avec la recherche académique sont envisagées. Aucun signe d'une autre langue des signes n'est présenté comme du LSF.</p>
+        </div>
+        <div class="card">
+          <div class="table-wrap">
+            <table class="data-table">
+              <caption class="visually-hidden">Sources de données envisagées, contenu et statut de licence.</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Source</th>
+                  <th scope="col">Type de contenu</th>
+                  <th scope="col">Langue concernée</th>
+                  <th scope="col">Statut de licence</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="cell-strong">Mediapi-RGB</td>
+                  <td>Vidéos de signes isolés pour la recherche</td>
+                  <td>LSF</td>
+                  <td><span class="badge badge--info">Usage recherche académique</span></td>
+                </tr>
+                <tr>
+                  <td class="cell-strong">Matignon-LSF</td>
+                  <td>Jeu de données public de signes</td>
+                  <td>LSF</td>
+                  <td><span class="badge badge--warn">Licence Ouverte — à vérifier</span></td>
+                </tr>
+                <tr>
+                  <td class="cell-strong">LSFB-ISOL</td>
+                  <td>Signes isolés de la Belgique francophone</td>
+                  <td>LSFB (pas la LSF)</td>
+                  <td><span class="badge badge--warn">Pas la LSF — exclu du corpus</span></td>
+                </tr>
+                <tr>
+                  <td class="cell-strong">Elix</td>
+                  <td>Dictionnaire en ligne de référence</td>
+                  <td>LSF</td>
+                  <td><span class="badge badge--info">Liens uniquement</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p class="muted small" style="margin-top:16px">La source LSFB-ISOL est documentée ici pour transparence&nbsp;: elle concerne la langue des signes de Belgique francophone et n'entre pas dans le corpus LSF. Les statuts de licence seront revérifiés avant toute utilisation effective des données.</p>
+      </div>
+    </section>
+
+    <section class="section" id="limites" aria-labelledby="titre-limites">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title" id="titre-limites">Limites assumées</h2>
+        </div>
+        <div class="card card--tint limits-box" style="margin-top:0">
+          <ul>
+            <li><strong>Pas de traduction de phrases&nbsp;:</strong> la reconnaissance porte sur des signes isolés uniquement&nbsp;; elle ne constitue jamais une traduction fiable d'un énoncé.</li>
+            <li><strong>Pas de base de données en ligne&nbsp;:</strong> le prototype n'a ni compte utilisateur ni serveur&nbsp;; aucune donnée ne quitte l'appareil.</li>
+            <li><strong>Pas de modèle entraîné connecté&nbsp;:</strong> toutes les sorties affichées dans l'interface sont simulées et signalées par des badges « Simulation » ou « Valeur fictive ».</li>
+            <li><strong>Corpus restreint et variable&nbsp;:</strong> quelques signataires, des conditions de captation variables&nbsp;; les résultats ne se généralisent pas au-delà du jeu de test.</li>
+            <li><strong>Description gestuelle en attente&nbsp;:</strong> les fiches du dictionnaire ne décrivent pas encore les gestes&nbsp;; ces descriptions seront validées avec des personnes signeuses avant publication.</li>
+          </ul>
+          <p class="muted small" style="margin-top:16px">Le détail du protocole d'évaluation est présenté sur la page <a href="resultats.html#protocole">Résultats — Protocole et limites</a>.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html">
+            <span class="brand__mark" aria-hidden="true"><svg class="icon" width="24" height="24"><use href="#i-hand"></use></svg></span>
+            <span class="brand__text">
+              <strong>LSF AI</strong>
+              <span>Comprendre · Communiquer · Inclure</span>
+            </span>
+          </a>
+          <p>Prototype de reconnaissance de signes isolés de la Langue des Signes Française, développé dans le cadre d'un projet de Master 1 en intelligence artificielle.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Projet</h3>
+          <ul>
+            <li><a href="reconnaissance.html">Reconnaissance</a></li>
+          <li><a href="traducteur.html">Traducteur</a></li>
+            <li><a href="resultats.html">Résultats</a></li>
+          <li><a href="apprentissage.html">Apprentissage</a></li>
+            <li><a href="dictionnaire.html">Dictionnaire</a></li>
+            <li><a href="collecte.html">Collecte</a></li>
+          <li><a href="donnees.html">Données</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Informations</h3>
+          <ul>
+            <li><a href="apropos.html">À propos</a></li>
+            <li><a href="resultats.html#protocole">Protocole et limites</a></li>
+            <li><a href="https://dico.elix-lsf.fr" target="_blank" rel="noopener">Elix — dictionnaire LSF<svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-external"></use></svg></a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="footer-disclaimer"><strong>Avertissement&nbsp;:</strong> Prototype de recherche académique. Les prédictions peuvent être erronées et ne constituent pas une traduction fiable. Aucune vidéo n'est enregistrée sans consentement explicite.</p>
+      <div class="footer-bottom">
+        <span>© 2026 LSF AI — Master 1 Intelligence Artificielle</span>
+        <span>La reconnaissance de signes isolés n'est pas une traduction de phrases complètes.</span>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

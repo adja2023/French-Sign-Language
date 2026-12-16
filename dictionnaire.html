@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LSF AI — Dictionnaire</title>
+  <meta name="description" content="Dictionnaire LSF avec vidéos : plus de 1 000 signes documentés (LSF_data, licence MIT), définitions du Dico Elix, recherche en ligne dans les 27 904 signes d'Elix. Alphabet LSF uniquement — jamais d'ASL.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/main.js" defer></script>
+  <script src="js/lexique-data.js" defer></script>
+  <script src="js/alphabet-model.js" defer></script>
+  <script src="js/mots-reference.js" defer></script>
+  <script src="js/lsf-service.js" defer></script>
+  <script src="js/dictionnaire.js" defer></script>
+</head>
+<body>
+
+  <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-hand" viewBox="0 0 24 24"><path d="M7.5 11.5V5.8a1.5 1.5 0 0 1 3 0V11"/><path d="M10.5 11V4.6a1.5 1.5 0 0 1 3 0V11"/><path d="M13.5 11V6a1.5 1.5 0 0 1 3 0v6.2"/><path d="M16.5 12.2c1.6.7 2.2 1.7 1.6 3.1-.7 1.9-1.5 3.3-2.8 4.4-1.2 1-2.5 1.5-4.2 1.5-2.3 0-3.6-.8-4.9-2.8l-2.3-3.5c-.7-1.1.6-2.4 1.7-1.6l1.9 1.4"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.5l6.5 2.6v4.9c0 4.2-2.7 7.3-6.5 8.5-3.8-1.2-6.5-4.3-6.5-8.5V6.1L12 3.5z"/><path d="M9.3 11.7l2 2 3.4-3.6"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4.5 19.5h15"/><path d="M7 19.5V13"/><path d="M11.5 19.5V7.5"/><path d="M16 19.5V10.5"/></symbol>
+    <symbol id="i-access" viewBox="0 0 24 24"><circle cx="12" cy="5.6" r="1.9"/><path d="M5.5 10.2c2.1.7 4.3 1 6.5 1s4.4-.3 6.5-1"/><path d="M12 11.2v4.6"/><path d="M12 15.8l-2.8 4.4"/><path d="M12 15.8l2.8 4.4"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4.5 9A2.5 2.5 0 0 1 7 6.5h1.4l1.4-1.8h4.4l1.4 1.8H17A2.5 2.5 0 0 1 19.5 9v7a2.5 2.5 0 0 1-2.5 2.5H7A2.5 2.5 0 0 1 4.5 16V9z"/><circle cx="12" cy="12.3" r="2.9"/></symbol>
+    <symbol id="i-speaker" viewBox="0 0 24 24"><path d="M4.5 9.7v4.6h3.1l4.4 3.4V6.3L7.6 9.7H4.5z"/><path d="M15 9.6a3.8 3.8 0 0 1 0 4.8"/><path d="M17.6 7.3a7.2 7.2 0 0 1 0 9.4"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="10.5" height="10.5" rx="2"/><path d="M6.5 14.5h-.3a1.7 1.7 0 0 1-1.7-1.7V6.2a1.7 1.7 0 0 1 1.7-1.7h6.6a1.7 1.7 0 0 1 1.7 1.7v.3"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="5.5"/><path d="M15.2 15.2l4.3 4.3"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M5 7.2h14"/><path d="M9.4 7.2V5.4h5.2v1.8"/><path d="M6.8 7.2l.9 11.4A1.6 1.6 0 0 0 9.3 20h5.4a1.6 1.6 0 0 0 1.6-1.4l.9-11.4"/><path d="M10.2 10.6v6"/><path d="M13.8 10.6v6"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4.5 12h14"/><path d="M13 6.5l5.5 5.5-5.5 5.5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.6l4.4 4.4L19 7.4"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4.2L21 19.8H3L12 4.2z"/><path d="M12 10v4"/><path d="M12 16.6h.01"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8.5 6.2l9.5 5.8-9.5 5.8V6.2z"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1.5"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9.2 6.5v11"/><path d="M14.8 6.5v11"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.1-5.2"/><path d="M19.6 4v3.3h-3.3"/></symbol>
+    <symbol id="i-eraser" viewBox="0 0 24 24"><path d="M8.5 18.5l-4-4a1.8 1.8 0 0 1 0-2.5l7-7a1.8 1.8 0 0 1 2.5 0l4.5 4.5a1.8 1.8 0 0 1 0 2.5l-6.5 6.5H8.5z"/><path d="M12.5 7l4.5 4.5"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M20 4.5L4.8 11.2l5.4 1.9 1.8 5.8L20 4.5z"/><path d="M10.2 13.1l9.8-8.6"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 11v5"/><path d="M12 8.2h.01"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5.5" y="10.5" width="13" height="9" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/><path d="M12 14v2.5"/></symbol>
+    <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="2.6"/><path d="M5 6v12c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6V6"/><path d="M5 12c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6"/></symbol>
+    <symbol id="i-mesh" viewBox="0 0 24 24"><circle cx="6.5" cy="7" r="1.4"/><circle cx="12" cy="5.5" r="1.4"/><circle cx="17.5" cy="8.5" r="1.4"/><circle cx="12" cy="17" r="1.4"/><path d="M7.7 7.4l3-1.3M13.3 6.2l3 .9M8 8.1l3 7.6M16.4 9.7l-3 6.2M12 7v8.6"/></symbol>
+    <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/><rect x="10.2" y="10.2" width="3.6" height="3.6"/><path d="M9 2.8v3M15 2.8v3M9 18.2v3M15 18.2v3M2.8 9h3M2.8 15h3M18.2 9h3M18.2 15h3"/></symbol>
+    <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4.5 15.5a7.5 7.5 0 1 1 15 0"/><path d="M12 15.5l3.6-4.6"/><circle cx="12" cy="15.5" r="1.2"/></symbol>
+    <symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 3.5V8"/><path d="M15 3.5V8"/><path d="M6.5 8h11v3a5.5 5.5 0 0 1-11 0V8z"/><path d="M12 16.5V20.5"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 5.5h4.5V10"/><path d="M18.5 5.5L11 13"/><path d="M18.5 13.5v4a1.5 1.5 0 0 1-1.5 1.5H6.5A1.5 1.5 0 0 1 5 17.5V7a1.5 1.5 0 0 1 1.5-1.5h4"/></symbol>
+    <symbol id="i-film" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="13" rx="2"/><path d="M8.5 5.5v13"/><path d="M15.5 5.5v13"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#contenu">Aller au contenu principal</a>
+
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="index.html">
+        <span class="brand__mark" aria-hidden="true"><svg class="icon" width="24" height="24"><use href="#i-hand"></use></svg></span>
+        <span class="brand__text">
+          <strong>LSF AI</strong>
+          <span>Comprendre · Communiquer · Inclure</span>
+        </span>
+      </a>
+      <nav class="nav__menu" id="menu-principal" aria-label="Navigation principale">
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="reconnaissance.html">Reconnaissance</a></li>
+          <li><a href="traducteur.html">Traducteur</a></li>
+          <li><a href="resultats.html">Résultats</a></li>
+          <li><a href="apprentissage.html">Apprentissage</a></li>
+          <li><a href="dictionnaire.html" aria-current="page">Dictionnaire</a></li>
+          <li><a href="collecte.html">Collecte</a></li>
+          <li><a href="donnees.html">Données</a></li>
+          <li><a href="apropos.html">À propos</a></li>
+        </ul>
+      </nav>
+      <button class="nav__burger" type="button" aria-expanded="false" aria-controls="menu-principal">Menu</button>
+    </div>
+  </header>
+
+  <main id="contenu">
+
+    <section class="page-head">
+      <div class="container">
+        <div class="badge-row">
+          <span class="badge badge--info">1 119 fiches avec vidéo locale</span>
+          <span class="badge badge--success">Données réelles · LSF_data (MIT)</span>
+        </div>
+        <h1>Dictionnaire</h1>
+        <p class="lead">Un lexique LSF réel et embarqué&nbsp;: <strong>1 093 mots documentés en vidéo</strong> (collections «&nbsp;LSF @ Éducation nationale&nbsp;», «&nbsp;Laura Jauvert signe&nbsp;» et Elix — licence MIT) et l'ensemble de l'alphabet. Chaque fiche affiche la vidéo du signe, sa définition française (Dico Elix) et son origine. Si un mot manque hors ligne, la recherche s'étend <strong>en ligne</strong> aux <strong>27 904 signes du Dico Elix</strong>.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-label="Fiches du dictionnaire">
+      <div class="container">
+
+        <div class="dico-toolbar">
+          <div class="toolbar-row">
+            <div class="search-field">
+              <svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-search"></use></svg>
+              <label class="visually-hidden" for="recherche">Rechercher un mot français</label>
+              <input type="search" id="recherche" placeholder="Rechercher un mot (par exemple : merci)" autocomplete="off">
+            </div>
+            <p class="dico-count" id="dico-count" aria-live="polite">Chargement du dictionnaire…</p>
+          </div>
+          <div class="chip-row" id="chips-categories" role="group" aria-label="Filtrer par catégorie"></div>
+        </div>
+
+        <div class="dico-layout">
+          <div>
+            <div class="dico-grid" id="dico-grid">
+              <noscript><p class="muted">Activez JavaScript pour utiliser le dictionnaire interactif.</p></noscript>
+            </div>
+            <div id="dico-en-ligne" hidden aria-live="polite"></div>
+          </div>
+
+          <aside class="card detail-panel" id="detail-panel" aria-label="Fiche détaillée">
+            <h2 class="panel-title">Fiche du signe</h2>
+            <div id="detail-contenu">
+              <p class="detail-empty">Sélectionnez une fiche pour voir la vidéo du signe, sa définition, sa catégorie et les fiches liées.</p>
+            </div>
+          </aside>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html">
+            <span class="brand__mark" aria-hidden="true"><svg class="icon" width="24" height="24"><use href="#i-hand"></use></svg></span>
+            <span class="brand__text">
+              <strong>LSF AI</strong>
+              <span>Comprendre · Communiquer · Inclure</span>
+            </span>
+          </a>
+          <p>Prototype de reconnaissance de signes isolés de la Langue des Signes Française, développé dans le cadre d'un projet de Master 1 en intelligence artificielle.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Projet</h3>
+          <ul>
+            <li><a href="reconnaissance.html">Reconnaissance</a></li>
+          <li><a href="traducteur.html">Traducteur</a></li>
+            <li><a href="resultats.html">Résultats</a></li>
+          <li><a href="apprentissage.html">Apprentissage</a></li>
+            <li><a href="dictionnaire.html">Dictionnaire</a></li>
+            <li><a href="collecte.html">Collecte</a></li>
+          <li><a href="donnees.html">Données</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Informations</h3>
+          <ul>
+            <li><a href="apropos.html">À propos</a></li>
+            <li><a href="resultats.html#protocole">Protocole et limites</a></li>
+            <li><a href="https://dico.elix-lsf.fr" target="_blank" rel="noopener">Elix — dictionnaire LSF<svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-external"></use></svg></a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="footer-disclaimer"><strong>Avertissement&nbsp;:</strong> Prototype de recherche académique. Les prédictions peuvent être erronées et ne constituent pas une traduction fiable. Aucune vidéo n'est enregistrée sans consentement explicite.</p>
+      <div class="footer-bottom">
+        <span>© 2026 LSF AI — Master 1 Intelligence Artificielle</span>
+        <span>La reconnaissance de signes isolés n'est pas une traduction de phrases complètes.</span>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

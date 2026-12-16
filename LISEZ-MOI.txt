@@ -1,0 +1,18 @@
+LSF AI — comment lancer (un seul dossier, rien à installer à part Python 3)
+
+  Windows : double-cliquez sur LANCER.bat
+  Mac / Linux : ouvrez un terminal ici et tapez  ./lancer.sh   (ou  python3 lancer.py)
+
+Le navigateur s'ouvre sur http://localhost:8000. Utilisez Chrome ou Edge.
+Ne fermez pas la fenêtre noire tant que vous utilisez le site.
+
+Ordre conseillé :
+  1. Collecte : consentement -> « Signe suivant du pack de base » -> 5 prises par mot
+     (copiez la vidéo de référence). Mettez un pseudo différent par personne dans « Signeur ».
+  1bis. Ou, sur la page Apprentissage : cochez le consentement, tapez un mot (même nouveau), signez 5 fois, puis « Entraîner le réseau ».
+  2. Reconnaissance : mode Caméra -> signez un mot, baissez la main, signez le suivant.
+  3. Résultats : « Calculer l'évaluation » pour vos vrais chiffres.
+  4. Pour garder vos signes pour tout le monde : Collecte -> « Exporter pour l'entraînement (clair) »
+     -> renommez en prises-integrees.json -> remplacez le fichier du dossier data/.
+
+Description complète, limites et résultats des tests : LIVRABLE.md et REVIEW.md.

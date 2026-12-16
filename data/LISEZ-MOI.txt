@@ -1,0 +1,9 @@
+prises-integrees.json = prises de signes "intégrées" à la Reconnaissance.
+La Reconnaissance les charge à chaque ouverture, pour tout le monde, sans réenregistrer.
+
+Comment l'alimenter :
+1. Page Collecte : enregistrez vos signes (5 prises par mot, plusieurs personnes si possible).
+2. Bouton « Exporter pour l'entraînement (clair) » -> télécharge lsf-ai-landmarks-entrainement.json
+3. Renommez ce fichier en prises-integrees.json et remplacez celui de ce dossier.
+4. Rechargez la page Reconnaissance (Ctrl+Maj+R). Le texte « dont N intégrées » confirme le chargement.
+Ne contient que des coordonnées de points de repère (aucune image).
